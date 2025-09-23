@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Phone, MessageCircle, Star, Users, Award, CheckCircle } from 'lucide-react';
 import { useDarkMode } from '../contexts/DarkModeContext';
+import { useNavigate } from 'react-router-dom';
 
 const Hero: React.FC = () => {
   const { isDarkMode } = useDarkMode();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     fullName: '',
     contactNumber: '',
@@ -25,40 +27,26 @@ const Hero: React.FC = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Create email content
-    const subject = `Free Study Plan Request from ${formData.fullName}`;
-    const body = `New Study Plan Request:
-
-Name: ${formData.fullName}
-Contact Number: ${formData.contactNumber}
-Email: ${formData.email}
-Student Grade: ${formData.studentGrade}
-
-Please contact this student with their personalized study plan.
-
-Thank you!`;
-    
-    // Create mailto link
-    const mailtoLink = `mailto:info@casclasses.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    
     // Simulate form submission delay
     await new Promise(resolve => setTimeout(resolve, 1000));
     
-    // Open email client
-    window.location.href = mailtoLink;
+    // Navigate to thank you page with user info
+    navigate('/thank-you', {
+      state: {
+        userInfo: {
+          name: formData.fullName,
+          phone: formData.contactNumber,
+          email: formData.email,
+          grade: formData.studentGrade
+        }
+      }
+    });
     
-    setIsSubmitted(true);
     setIsSubmitting(false);
-    
-    // Reset form after 5 seconds
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({ fullName: '', contactNumber: '', email: '', studentGrade: '' });
-    }, 5000);
   };
   
   return (
-    <section className={`pt-0 pb-12 sm:pb-16 lg:pb-20 transition-colors duration-300 ${
+    <section id="hero" className={`pt-0 pb-12 sm:pb-16 lg:pb-20 transition-colors duration-300 ${
       isDarkMode 
         ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900' 
         : 'bg-white relative overflow-hidden'

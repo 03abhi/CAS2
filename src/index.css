@@ -183,6 +183,38 @@
   animation-play-state: paused;
 }
 
+/* Custom scrollbar for chat */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Dark mode scrollbar */
+.dark .chat-scroll::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.dark .chat-scroll::-webkit-scrollbar-thumb {
+  background: #6b7280;
+}
+
+.dark .chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
 /* Running gradient animation */
 .animate-running-gradient {
   animation: running-gradient 3s ease-in-out infinite;
