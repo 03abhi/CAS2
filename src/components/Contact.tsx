@@ -64,29 +64,36 @@ const Contact: React.FC = () => {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold text-gray-900 dark:text-white text-xs sm:text-sm">Office</div>
-                    <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm leading-tight">1st Floor, CAS Classes, ELV Commercial Center, Whitefield</div>
+                    <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm leading-tight">1st Floor, CAS Classes, ELV Commercial Center, Whitefield Main Rd, Whitefield, Bengaluru, Karnataka 560066</div>
                     <div className="text-gray-500 dark:text-gray-400 text-xs">Near Whitefield Metro Station</div>
                   </div>
                 </div>
               </div>
 
-              {/* Map */}
-              <div className="mt-3 sm:mt-4">
-                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden">
-                  <div className="p-2 border-b border-gray-200 dark:border-gray-600">
-                    <h4 className="text-xs font-semibold text-gray-900 dark:text-white">Find Us</h4>
-                  </div>
+              {/* Map Section */}
+              <div className="mt-4 sm:mt-6">
+                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden shadow-lg">
                   <div className="h-48 sm:h-56 lg:h-64">
                     <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.1234567890123!2d77.12345678901234!3d12.12345678901234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDA3JzI0LjQiTiA3N8KwMDcnMjQuNCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d77.745!3d12.968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670e67e5d1d%3A0x3b7a92e5d5f5e5e5!2sELV%20Commercial%20Center%2C%20Whitefield%20Main%20Rd%2C%20Whitefield%2C%20Bengaluru%2C%20Karnataka%20560066!5e0!3m2!1sen!2sin!4v1630000000001!5m2!1sen!2sin"
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
                       allowFullScreen
-                      title="CAS Classes Location"
+                      title="CAS Classes Location - ELV Commercial Center, Whitefield"
                     />
+                  </div>
+                  <div className="p-2 bg-gray-100 dark:bg-gray-600 text-center">
+                    <a
+                      href="https://www.google.com/maps/place/ELV+Commercial+Center,+Whitefield+Main+Rd,+Whitefield,+Bengaluru,+Karnataka+560066/@12.968,77.745,17z"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium"
+                    >
+                      View Larger Map
+                    </a>
                   </div>
                 </div>
               </div>
